@@ -109,4 +109,3 @@ useEffect(() => {
 }
 
 export default useTimer;
-
