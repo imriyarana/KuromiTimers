@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --lilac-main: #e6dcf5;
+  --lilac-dark: #b597d6;
+  --lilac-accent: #9d7ad2;
+  --cream: #fdfef8;
+  --deep-violet: #4a3b59;
+  --soft-purple: #a68cb8;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f8f4ff;
+  color: var(--deep-violet);
+  font-family: var(--font-fredoka), sans-serif;
+  background-image: repeating-linear-gradient(45deg,
+      #f8f4ff,
+      #f8f4ff 20px,
+      #f0e6fa 20px,
+      #f0e6fa 40px);
+}
+
+/* Soft Bounce Animation */
+@keyframes bounce-soft {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-bounce-soft {
+  animation: bounce-soft 3s infinite ease-in-out;
+}
+
+/* Custom Scrollbar - Cute Style */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f4ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lilac-dark);
+  border-radius: 10px;
+  border: 2px solid #f8f4ff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lilac-accent);
+}
+
+/* Utility Classes */
+.font-hand {
+  font-family: var(--font-patrick), cursive;
+}
+
+.card-shadow {
+  box-shadow: 4px 4px 0px var(--lilac-dark);
+}
+
+.text-outline {
+  text-shadow: 2px 2px 0px #fff;
 }
